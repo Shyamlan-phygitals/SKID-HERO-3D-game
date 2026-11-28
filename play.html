@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHYGITAL CONTROL E1</title>
+</head>
+<body> 
+<div id="gameover"><div>TIME OVER !</div><div><span>SCORE :</span><span id="gameovercsore">0</span> </div>
+<div><button onclick="playagain()">AGAIN</button><button onclick="againback()">BACK</button></div>
+</div>
+
+</div>
+  <div id="displayboard">
+    <div id="speed"><span>SPEED:</span><span id="Sspeed">0</span> </div>
+    <div id="timer"><span>TIME:</span><span id="stimer">50</span></div>
+    <div id="coins"><span>COINS:</span><span id="scoins">0</span></div>
+
+  </div>
+  <button id="playsettings" onclick="onplaycard()">⚙</button>
+ <center><div id="aha"></div></center>
+ <div id="touchbuttonsection">
+       <div><button ontouchstart="leftrun()" ontouchend="leftstop()" class="tb">←</button><button ontouchstart="rightrun()" ontouchend="rightstop()" class="tb">→</button></div>
+     <div id="vg"><h2>virtual gamepad</h2></div>
+     
+       <div><button ontouchstart="backrun()" ontouchend="backstop()" class="tb">↓</button>
+        <button ontouchstart="forwardrun()" ontouchend="forwardstop()" class="tb">↑</button></div>
+</div>
+<center>
+<div id="gamecard">
+  <button id="restart" class="gcb" onclick="restart()">RESTART</button>
+  <button id="resume" class="gcb" onclick="resume()">resume</button>
+
+<button id="exit" class="gcb" onclick="exit()">EXIT</button>
+</div></center>
+
+  <script src="/src/joystick.js"></script>
+     <script type="module" src="/src/old.js">
+    
+     </script>
+     <script>
+  function againback() {
+    window.location.href = "index.html";
+  }
+
+  function playagain() {
+    window.location.reload();
+  }
+  function restart() {
+    window.location.reload();
+  }
+function exit(){
+  window.location.href="carpreview.html";
+}
+
+</script>
+
+
+</body>
+<style>
+  .gcb{
+ font-family: "Silkscreen", 'Impact', sans-serif, monospace;
+  font-size: 14px;
+  color: #1a1200;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, #fff176 0%, #ffd600 50%, #f59f00 100%);
+  border: none;
+  padding: 16px 28px;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  margin-top:40%;
+  
+
+  /* 12px deep chamfered cut on all 4 corners  */
+  clip-path: polygon(
+    7px 0%, 
+    calc(100% - 7px) 0%, 
+    100% 7px, 
+    100% calc(100% - 7px), 
+    calc(100% - 7px) 100%, 
+    7px 100%, 
+    0% calc(100% - 7px), 
+    0% 7px
+  );
+
+  /* Top bevel shine */
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65);
+  transition: filter 0.1s ease;
+}
+
+.gcb:hover {
+  filter: brightness(1.08);
+}
+.gcb:active {
+  transform: translateY(4px);
+  box-shadow: 
+    inset 0 -2px 0 greenyellow,
+    0 1px 0 #0a0d14;
+}
+
+  .gcb{
+    width:20%;
+    height:15%;
+    padding:2%
+  }
+  #gamecard{
+    display:none;
+    position:fixed;
+  inset:0;
+  padding:2%;
+  border: 1px solid white;
+    background-color: #0a0d14;
+    z-index:13;
+    width:50vw;
+    height:50vh;
+    margin-top: 10%;
+    margin-left: 25%;
+    flex-direction: row;
+    justify-content:space-between;
+    
+
+
+  }
+#playsettings{
+  position: relative;
+
+    z-index: 10;
+    margin-left: 97.5%;
+    margin-top: 5%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  
+  /* Vibrant Arcade Blue (or swap to #8a2be2 for Purple) */
+  background-color: #2675f5;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  
+  /* Bold white text with dark bottom drop-shadow like the reference icons */
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  
+  /* Thick black outline + 3D bottom lip + top inner highlight */
+  border: 3px solid #111622;
+  border-radius: 6px;
+  box-shadow: 
+    inset 0 -5px 0 #164eb5,                /* Darker bottom 3D bevel */
+    inset 0 2px 0 rgba(255, 255, 255, 0.35), /* Subtle top highlight */
+    0 3px 0 #0a0d14;                         /* Hard outer shadow */
+    
+  /* Cut / Chamfered Arcade Corners */
+  clip-path: polygon(
+    18% 0%, 82% 0%, 
+    100% 18%, 100% 82%, 
+    82% 100%, 18% 100%, 
+    0% 82%, 0% 18%
+  );
+  
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+/* Hover brighten effect */
+#playsettings:hover {
+  filter: brightness(1.12);
+}
+
+/* Satisfying press-down animation */
+#playsetings:active {
+  transform: translateY(3px);
+  box-shadow: 
+    inset 0 -2px 0 #164eb5,
+    0 1px 0 #0a0d14;
+}
+
+  #playsettings{
+    position:fixed;
+    z-index: 10;
+    margin-left: 97.5%;
+    margin-top: 5%;
+  }
+        #vg{
+           font-family: "Silkscreen", 'Impact', sans-serif, monospace;
+           color:white;
+           display:flex;
+        }
+.tb{
+  position: relative;
+  display:inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 160px;
+  height: 54px;
+  padding: 10px 28px;
+
+  font-family: "Silkscreen", 'Impact', sans-serif, monospace;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  /* Vibrant Purple with Yellow Text & Drop Shadow */
+  background-color: #8b1ec4;
+  color: #FFDE00;
+  text-shadow: 0 3px 0 #3b0859;
+
+  /* Thick Dark Outline + 3D Bottom Lip + Top Highlight */
+  border: 3px solid #111622;
+  border-radius: 6px;
+  box-shadow: 
+    inset 0 -6px 0 #520d7a,                 /* Darker purple 3D bottom lip */
+    inset 0 3px 0 rgba(255, 255, 255, 0.3), /* Top glossy edge */
+    0 4px 0 #0a0d14;                        /* Hard outer shadow */
+
+  /* 45-degree Chamfered Arcade Corners (Fixed px for wide rectangles) */
+  clip-path: polygon(
+    10px 0%, calc(100% - 10px) 0%, 
+    100% 10px, 100% calc(100% - 10px), 
+    calc(100% - 10px) 100%, 10px 100%, 
+    0% calc(100% - 10px), 0% 10px
+  );
+
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+/* Hover Glow */
+.tb:hover {
+  filter: brightness(1.15);
+}
+
+/* Satisfying Arcade Click Press */
+.tb:active {
+  transform: translateY(4px);
+  box-shadow: 
+    inset 0 -2px 0 #520d7a,
+    0 1px 0 #0a0d14;
+}
+    #touchbuttonsection{
+        display:flex;
+        flex-direction: row;
+        justify-content: space-between;
+        background-color: black;
+    }
+    #aha{
+        width:100%;
+        height:90vh;
+  
+    }
+  #gameover{
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    position:fixed;
+    display:none;
+    z-index: 12;
+    backdrop-filter:blur(5px);
+font-family: "Silkscreen",'Impact', sans-serif,monospace;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+font-size: xx-large;
+  
+
+  }
+
+  #coins{
+    
+    font-size:xx-large;
+    font-family:"Silkscreen",'Impact', sans-serif,monospace;
+  }
+  #timer{
+    margin-left: 30%;
+    margin-right: 28%;
+    font-size: xx-large;
+    font-family:"Silkscreen",'Impact', sans-serif,monospace;
+    
+  }
+  #speed{
+  font-family:"Silkscreen",'Impact', sans-serif,monospace;
+    font-size:xx-large;
+  }
+  #displayboard{
+    position:fixed;
+    display:flex;
+    background-color:black;
+      color:white;
+ 
+font-family:"Silkscreen",'Impact', sans-serif,monospace;
+border-bottom: 3px solid #FFDE00;        /* Yellow accent border */
+
+justify-content: center;
+align-items: row;
+    width:100%;
+    height:7%;
+    margin-top:0% ;
+      z-index: 10;                             /* Keeps the board floating above the 3D canvas */
+  }
+  body{
+  
+    
+    background: #202530;
+    margin:0;
+    overflow:hidden; 
+  }
+</style>
+<script>
+
+
+let touchbuttonsection=document.getElementById("touchbuttonsection"); 
+let aha=document.getElementById("aha");
+let btnstore=localStorage.getItem("touchbtns");
+let vg=document.getElementById("vg");
+let tb=document.getElementsByClassName("tb");
+
+if(btnstore==="true"){
+  touchbuttonsection.style.display="flex";
+  aha.style.height="90vh";
+   vg.style.display="flex";
+  tb.style.display="flex";
+}
+else{
+  touchbuttonsection.style.display="none";
+  aha.style.height="100vh";
+  vg.style.display="none";
+  tb.style.display="none";
+}
+
+
+
+
+</script>
+</html>
