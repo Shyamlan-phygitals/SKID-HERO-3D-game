@@ -153,9 +153,9 @@ loader.load('/models/newtree5.glb', (gltf) => {
 }); */
 // 1. Configure your 3 tree models, their visual scales [x, y, z], and trunk collision radii
 const treeConfigs = [
-    { path: '/models/newtree5.glb', scale: [3.6, 4.5, 3.6], trunkRadius: 0.5},
-    { path: '/models/newtree.glb',    scale: [1,2, 1], trunkRadius: 0.6 }, // Update path/scale/radius
-    { path: '/models/newtree4.glb',    scale: [3, 3.5, 3], trunkRadius: 0.3 }  // Update path/scale/radius
+    { path: './public/models/newtree5.glb', scale: [3.6, 4.5, 3.6], trunkRadius: 0.5},
+    { path: './public/models/newtree.glb',    scale: [1,2, 1], trunkRadius: 0.6 }, // Update path/scale/radius
+    { path: './public/models/newtree4.glb',    scale: [3, 3.5, 3], trunkRadius: 0.3 }  // Update path/scale/radius
 ];
 
 // 2. Load all 3 models simultaneously
@@ -267,7 +267,7 @@ function getSafeCoinPosition() {
 
 let masterCoinModel = null; 
 function loadCoins() {
-    loader.load('/models/gold.glb', (gltf) => {
+    loader.load('./public/models/gold.glb', (gltf) => {
         masterCoinModel = gltf.scene;
 
         for (let i = 0; i < totalCoinsInGame; i++) {
@@ -305,7 +305,7 @@ function loadCoins() {
 
 // --- NEW FENCE REPLICATION FUNCTION ---
 function loadFences() {
-    loader.load('/models/woodfence.glb', (gltf) => {
+    loader.load('./public/models/woodfence.glb', (gltf) => {
         const baseFence = gltf.scene;
         
         // Adjust this number based on how long a single segment of your Sketchfab fence model is!
@@ -353,11 +353,11 @@ function loadFences() {
 let zcamerapos=   7;
 
 
-let carsettings=[{file:'/models/okacar11.glb',y:1.15,scale:[1,1,1]},{file:'/models/realcybertruck.glb',y:1.02,scale:[1,1,1]},{file:'/models/f1car.glb',y:0.95,scale:[1.5,1.5,1.5]}
-,{file:'/models/bot.glb',y:1.08,scale:[1.05,1.05,1.05]},
-{file:'/models/buggycar.glb',y:1.08,scale:[1.10,1.10,1.35]},
-{file:'/models/style.glb',y:1.08,scale:[1,1,1.15]},
-{file:'/models/batpro1.glb',y:0.85,scale:[1,1,1]}]
+let carsettings=[{file:'./public/models/okacar11.glb',y:1.15,scale:[1,1,1]},{file:'./public/models/realcybertruck.glb',y:1.02,scale:[1,1,1]},{file:'./public/models/f1car.glb',y:0.95,scale:[1.5,1.5,1.5]}
+,{file:'./public/models/bot.glb',y:1.08,scale:[1.05,1.05,1.05]},
+{file:'./public/models/buggycar.glb',y:1.08,scale:[1.10,1.10,1.35]},
+{file:'./public/models/style.glb',y:1.08,scale:[1,1,1.15]},
+{file:'./public/models/batpro1.glb',y:0.85,scale:[1,1,1]}]
 let selectedcar=0;
 // localStorage.setItem('selectedcar',selectedcar); 
 
