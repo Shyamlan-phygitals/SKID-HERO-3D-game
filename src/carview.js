@@ -37,13 +37,13 @@ scene.add(backLight);
 
 const loader = new GLTFLoader();
 const carviews = [
-   '/models/okacar11.glb',
-   '/models/realcybertruck.glb',
-   '/models/f1car.glb',
-  '/models/bot.glb',
-  '/models/buggycar.glb',
-  '/models/style.glb',
-  '/models/batpro1.glb'
+   './public/models/okacar11.glb',
+   './public/models/realcybertruck.glb',
+   './public/models/f1car.glb',
+  './public/models/bot.glb',
+  './public/models/buggycar.glb',
+  './public/models/style.glb',
+  './public/models/batpro1.glb'
 ];
 
 let currentPreview = null;
